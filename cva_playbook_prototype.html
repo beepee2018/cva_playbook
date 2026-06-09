@@ -1,0 +1,2802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CVA Playbook — Tekion Customer Value Services</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+  --teal:        #04DEBB;
+  --teal-dk:     #17B79F;
+  --teal-xdk:    #0A8A76;
+  --teal-bg:     rgba(4,222,187,0.08);
+  --teal-bg-hi:  rgba(4,222,187,0.15);
+  --teal-border: rgba(4,222,187,0.30);
+  --black:       #0d2137;
+  --s1:          #ffffff;
+  --s2:          #f8fafc;
+  --s3:          #f1f5f9;
+  --border:      #e2e8f0;
+  --border-hi:   #cbd5e1;
+  --text-hi:     #0d2137;
+  --text-md:     #334155;
+  --text-lo:     #94a3b8;
+  --cvm:         #17B79F;
+  --cvm-bg:      rgba(23,183,159,0.08);
+  --cva:         #1a62b5;
+  --cva-bg:      rgba(26,98,181,0.07);
+  --warn:        #d97706;
+  --warn-bg:     rgba(217,119,6,0.07);
+  --danger:      #dc2626;
+  --danger-bg:   rgba(220,38,38,0.06);
+  --nav-w:       260px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  background: #f1f5f9;
+  color: var(--text-md);
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: var(--nav-w);
+  min-height: 100vh;
+  background: #0d2137;
+  border-right: 1px solid #0d2137;
+  position: fixed;
+  top: 0; left: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+}
+
+.sidebar-brand {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.brand-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 6px;
+}
+
+.brand-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.4;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 12px 0;
+  overflow-y: auto;
+}
+
+.nav-group-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  padding: 12px 20px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+  text-decoration: none;
+}
+
+.nav-item:hover {
+  background: rgba(255,255,255,0.06);
+  border-left-color: rgba(255,255,255,0.2);
+}
+
+.nav-item.active {
+  background: rgba(4,222,187,0.12);
+  border-left-color: var(--teal);
+}
+
+.nav-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: rgba(255,255,255,0.3);
+  width: 16px;
+  flex-shrink: 0;
+}
+
+.nav-item.active .nav-num { color: var(--teal); }
+
+.nav-label {
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.nav-item.active .nav-label { color: #ffffff; }
+
+.nav-item.locked {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.nav-item.locked:hover {
+  background: transparent;
+  border-left-color: transparent;
+}
+
+.nav-lock {
+  margin-left: auto;
+  font-size: 9px;
+  color: rgba(255,255,255,0.2);
+}
+
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-footer-text {
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.5;
+}
+
+.sidebar-footer-text span { color: var(--teal); }
+
+/* ── MAIN ── */
+.main {
+  margin-left: var(--nav-w);
+  flex: 1;
+  min-height: 100vh;
+  display: block;
+  width: calc(100vw - var(--nav-w));
+  overflow-x: hidden;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+}
+
+.topbar-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-lo);
+}
+
+.topbar-breadcrumb span { color: var(--teal); }
+
+.topbar-badge {
+  background: var(--cva-bg);
+  border: 1px solid rgba(26,98,181,0.25);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--cva);
+}
+
+/* ── PAGE CONTENT ── */
+.page-content {
+  width: 100%;
+  max-width: 820px;
+  padding: 48px 40px 80px;
+}
+
+.view {
+  display: none;
+  width: 100%;
+}
+.view.active {
+  display: block;
+  width: 100%;
+}
+
+.content-area {
+  flex: 1;
+  width: 100%;
+  overflow-x: hidden;
+  display: block;
+}
+
+/* Section hero */
+.section-hero { margin-bottom: 40px; }
+
+.section-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  color: var(--text-hi);
+  letter-spacing: -0.8px;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.section-lead {
+  font-size: 15px;
+  color: var(--text-md);
+  line-height: 1.75;
+  max-width: 640px;
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 36px 0;
+}
+
+/* Sub-section */
+.sub { margin-bottom: 32px; }
+
+.sub-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text-hi);
+  letter-spacing: -0.2px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sub-title::after {
+  content: '';
+  flex: 1;
+  min-width: 0;
+  height: 1px;
+  background: var(--border);
+}
+
+.sub-body {
+  font-size: 14px;
+  color: var(--text-md);
+  line-height: 1.75;
+  margin-bottom: 10px;
+}
+
+/* Callout */
+.callout {
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin: 16px 0;
+  border-left: 3px solid;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.callout-teal  { background: var(--teal-bg);  border-color: var(--teal); }
+.callout-warn  { background: var(--warn-bg);   border-color: var(--warn); }
+.callout-cva   { background: var(--cva-bg);    border-color: var(--cva); }
+.callout-cvm   { background: var(--cvm-bg);    border-color: var(--cvm); }
+.callout-danger{ background: var(--danger-bg); border-color: var(--danger); }
+
+.callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+.callout-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.callout-teal  .callout-label { color: var(--teal); }
+.callout-warn  .callout-label { color: var(--warn); }
+.callout-cva   .callout-label { color: var(--cva); }
+.callout-cvm   .callout-label { color: var(--cvm); }
+.callout-danger .callout-label { color: var(--danger); }
+
+.callout-text {
+  font-size: 13.5px;
+  color: var(--text-md);
+  line-height: 1.65;
+}
+
+/* Compare table */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.compare-table th {
+  background: #f8fafc;
+  padding: 10px 16px;
+  text-align: left;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #64748b;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-table th.from { color: #64748b; }
+.compare-table th.to   { color: var(--teal); }
+.compare-table th.cva  { color: var(--cva); }
+.compare-table th.cvm  { color: var(--cvm); }
+
+.compare-table td {
+  padding: 11px 16px;
+  font-size: 13px;
+  color: var(--text-md);
+  line-height: 1.55;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.compare-table tr:last-child td { border-bottom: none; }
+
+.compare-table td.from-col {
+  background: #f8fafc;
+  border-right: 1px solid var(--border);
+  color: var(--text-lo);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-lo);
+}
+
+.compare-table td.plain-left {
+  background: #f8fafc;
+  border-right: 1px solid var(--border);
+  color: #334155;
+  text-decoration: none;
+}
+
+.compare-table td.to-col {
+  background: var(--teal-bg);
+  color: var(--text-md);
+}
+
+.compare-table td.cva-col {
+  background: var(--cva-bg);
+  color: var(--text-md);
+}
+
+/* Stat row */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px 18px;
+  border-top: 3px solid var(--teal);
+}
+
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  color: var(--text-hi);
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-lo);
+  margin-bottom: 6px;
+}
+
+.stat-body {
+  font-size: 12px;
+  color: var(--text-md);
+  line-height: 1.55;
+}
+
+/* Checklist */
+.checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.checklist li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 13.5px;
+  color: var(--text-md);
+  line-height: 1.6;
+}
+
+.check-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal-dk);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+/* Milestone grid */
+.milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.milestone-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px 18px;
+  border-left: 3px solid var(--teal-dk);
+}
+
+.milestone-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal-dk);
+  margin-bottom: 6px;
+}
+
+.milestone-text {
+  font-size: 13px;
+  color: var(--text-hi);
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* Posture block */
+.posture-block {
+  background: #0d2137;
+  border-radius: 8px;
+  padding: 24px;
+  margin: 16px 0;
+}
+
+.posture-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+.posture-quote {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: #ffffff;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.posture-attribution {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  font-style: italic;
+}
+
+.posture-items {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.posture-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.posture-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+.posture-text {
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.6;
+}
+
+/* Manager callout */
+.manager-callout {
+  background: #0d2137;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 20px 0;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.manager-callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+
+.manager-callout-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 6px;
+}
+
+.manager-callout-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.manager-callout-text {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.65;
+}
+
+.manager-callout-qs {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.manager-callout-q {
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.75);
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.manager-callout-q::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+/* Shift block */
+.shift-block {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.shift-row {
+  display: grid;
+  grid-template-columns: 1fr 32px 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.shift-row:last-child { border-bottom: none; }
+
+.shift-old {
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--text-lo);
+  background: #f8fafc;
+  text-decoration: line-through;
+  text-decoration-color: var(--text-lo);
+  line-height: 1.5;
+}
+
+.shift-arrow {
+  text-align: center;
+  color: var(--teal-dk);
+  font-size: 14px;
+  font-weight: 700;
+  background: #f8fafc;
+  padding: 14px 0;
+}
+
+.shift-new {
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--text-hi);
+  background: var(--teal-bg);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* CWR block */
+.cwr-block {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.cwr-phase {
+  padding: 20px;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+
+.cwr-phase:last-child { border-right: none; }
+
+.cwr-phase.crawl { background: #f8fafc; }
+.cwr-phase.walk  { background: #f0fdf9; }
+.cwr-phase.run   { background: #eff6ff; }
+
+.cwr-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.cwr-phase.crawl .cwr-tag { color: #64748b; }
+.cwr-phase.walk  .cwr-tag { color: var(--teal-xdk); }
+.cwr-phase.run   .cwr-tag { color: var(--cva); }
+
+.cwr-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.cwr-phase.crawl .cwr-title { color: #334155; }
+.cwr-phase.walk  .cwr-title { color: var(--teal-xdk); }
+.cwr-phase.run   .cwr-title { color: var(--cva); }
+
+.cwr-focus {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-lo);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.cwr-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cwr-items li {
+  font-size: 12.5px;
+  color: var(--text-md);
+  line-height: 1.5;
+  padding-left: 12px;
+  position: relative;
+}
+
+.cwr-items li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--text-lo);
+}
+
+.cwr-horizon {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.cwr-phase.crawl .cwr-horizon { color: #64748b; }
+.cwr-phase.walk  .cwr-horizon { color: var(--teal-xdk); }
+.cwr-phase.run   .cwr-horizon { color: var(--cva); }
+
+/* Goals grid */
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.goal-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px 18px;
+  border-top: 3px solid var(--teal);
+}
+
+.goal-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal-dk);
+  margin-bottom: 5px;
+}
+
+.goal-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-hi);
+  margin-bottom: 6px;
+}
+
+.goal-body {
+  font-size: 12.5px;
+  color: var(--text-md);
+  line-height: 1.6;
+}
+
+.goal-phase-tag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.tag-crawl { background: #f1f5f9; color: #64748b; }
+.tag-walk  { background: #f0fdf9; color: var(--teal-xdk); border: 1px solid rgba(10,138,118,0.2); }
+.tag-run   { background: #eff6ff; color: var(--cva); border: 1px solid rgba(26,98,181,0.2); }
+
+/* Section cards (home) */
+.home-hero {
+  background: linear-gradient(135deg, #0d2137 0%, #1a3a5c 100%);
+  border-radius: 10px;
+  padding: 36px 40px;
+  margin-bottom: 36px;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-hero::after {
+  content: 'CVA';
+  position: absolute;
+  right: 32px;
+  bottom: -10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 96px;
+  color: rgba(4,222,187,0.06);
+  letter-spacing: -4px;
+  line-height: 1;
+}
+
+.home-hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+.home-hero-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 36px;
+  color: #ffffff;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.home-hero-body {
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.75;
+  max-width: 520px;
+}
+
+.section-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.section-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.section-card:hover {
+  border-color: var(--teal-border);
+  box-shadow: 0 2px 8px rgba(4,222,187,0.1);
+}
+
+.card-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--teal-dk);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text-hi);
+  margin-bottom: 4px;
+}
+
+.card-desc {
+  font-size: 12px;
+  color: var(--text-md);
+  line-height: 1.55;
+}
+
+/* Sequence banner */
+.sequence-banner {
+  background: linear-gradient(135deg, rgba(4,222,187,0.06) 0%, rgba(26,98,181,0.06) 100%);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin: 24px 0;
+}
+
+.sequence-banner-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal-dk);
+  margin-bottom: 6px;
+}
+
+.sequence-banner-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--text-hi);
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+
+.sequence-banner-body {
+  font-size: 13.5px;
+  color: var(--text-md);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.sequence-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.sequence-step {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+
+.seq-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-lo);
+  margin-bottom: 4px;
+}
+
+.seq-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-hi);
+  margin-bottom: 4px;
+}
+
+.seq-desc {
+  font-size: 12px;
+  color: var(--text-md);
+  line-height: 1.55;
+}
+
+/* DMM tier block */
+.dmm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.dmm-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dmm-tier-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.dmm-t1 .dmm-tier-num { color: #64748b; }
+.dmm-t2 .dmm-tier-num { color: var(--teal-xdk); }
+.dmm-t3 .dmm-tier-num { color: var(--cva); }
+.dmm-t4 .dmm-tier-num { color: var(--warn); }
+
+.dmm-tier-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.dmm-t1 .dmm-tier-name { color: #334155; }
+.dmm-t2 .dmm-tier-name { color: var(--teal-xdk); }
+.dmm-t3 .dmm-tier-name { color: var(--cva); }
+.dmm-t4 .dmm-tier-name { color: var(--warn); }
+
+.dmm-threshold {
+  font-size: 11.5px;
+  line-height: 1.55;
+  margin-bottom: 8px;
+}
+
+.dmm-t1 .dmm-threshold { color: #64748b; }
+.dmm-t2 .dmm-threshold { color: var(--text-md); }
+.dmm-t3 .dmm-threshold { color: var(--text-md); }
+.dmm-t4 .dmm-threshold { color: var(--text-md); }
+
+.dmm-cva-focus {
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.dmm-t1 .dmm-cva-focus { background: #f1f5f9; color: #475569; }
+.dmm-t2 .dmm-cva-focus { background: rgba(10,138,118,0.08); color: var(--teal-xdk); }
+.dmm-t3 .dmm-cva-focus { background: var(--cva-bg); color: var(--cva); }
+.dmm-t4 .dmm-cva-focus { background: rgba(217,119,6,0.07); color: var(--warn); }
+
+/* Four-question framework */
+.fq-block {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.fq-item {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  border-bottom: 1px solid var(--border);
+}
+
+.fq-item:last-child { border-bottom: none; }
+
+.fq-num {
+  background: #0d2137;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--teal);
+}
+
+.fq-content {
+  padding: 14px 16px;
+  background: #ffffff;
+}
+
+.fq-question {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text-hi);
+  margin-bottom: 4px;
+}
+
+.fq-context {
+  font-size: 12.5px;
+  color: var(--text-md);
+  line-height: 1.6;
+}
+
+/* Worked example block */
+.example-block {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.example-header {
+  background: #0d2137;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.example-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.example-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+}
+
+.example-body {
+  padding: 18px;
+}
+
+.example-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+
+.example-row:last-child { border-bottom: none; }
+
+.example-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--teal-dk);
+  padding-top: 2px;
+}
+
+.example-value {
+  font-size: 13px;
+  color: var(--text-md);
+  line-height: 1.6;
+}
+
+/* KPI table */
+.kpi-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.kpi-table th {
+  background: #f8fafc;
+  padding: 10px 16px;
+  text-align: left;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #64748b;
+  border-bottom: 1px solid var(--border);
+}
+
+.kpi-table td {
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--text-md);
+  line-height: 1.55;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.kpi-table tr:last-child td { border-bottom: none; }
+
+.kpi-table td:first-child {
+  font-weight: 600;
+  color: var(--text-hi);
+  width: 200px;
+}
+
+/* Locked view */
+.locked-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.locked-icon {
+  font-size: 32px;
+  color: var(--text-lo);
+  margin-bottom: 16px;
+}
+
+.locked-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--text-hi);
+  margin-bottom: 8px;
+}
+
+.locked-sub {
+  font-size: 14px;
+  color: var(--text-lo);
+  line-height: 1.6;
+  max-width: 400px;
+  margin-bottom: 20px;
+}
+
+.locked-badge {
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-lo);
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 24px;
+  margin: 16px 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -21px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--border);
+}
+
+.timeline-item.active .timeline-dot {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+.timeline-week {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal-xdk);
+  margin-bottom: 4px;
+}
+
+.timeline-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-hi);
+  margin-bottom: 6px;
+}
+
+.timeline-body {
+  font-size: 13px;
+  color: var(--text-md);
+  line-height: 1.65;
+  margin-bottom: 6px;
+}
+
+.timeline-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.timeline-action {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 12.5px;
+  color: var(--text-md);
+  line-height: 1.5;
+}
+
+.timeline-action-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--teal-dk);
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+
+/* Three step */
+.three-step {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.step-block {
+  padding: 18px;
+  border-right: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.step-block:last-child { border-right: none; }
+
+.step-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-lo);
+  margin-bottom: 4px;
+}
+
+.step-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-hi);
+  margin-bottom: 6px;
+}
+
+.step-body {
+  font-size: 12.5px;
+  color: var(--text-md);
+  line-height: 1.6;
+}
+
+.step-block.s1 { border-top: 3px solid #94a3b8; }
+.step-block.s2 { border-top: 3px solid var(--teal-dk); }
+.step-block.s3 { border-top: 3px solid var(--cva); }
+
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-eyebrow">Customer Value Services</div>
+    <div class="brand-title">CVA Playbook</div>
+    <div class="brand-sub">Operating Reference Guide</div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-group-label">Overview</div>
+    <div class="nav-item active" onclick="showView('home', this)">
+      <span class="nav-num">—</span>
+      <span class="nav-label">Home</span>
+    </div>
+
+    <div class="nav-group-label">Your Role</div>
+    <div class="nav-item" onclick="showView('s1', this)">
+      <span class="nav-num">01</span>
+      <span class="nav-label">Your Role in the New Model</span>
+    </div>
+
+    <div class="nav-group-label">Your Work</div>
+    <div class="nav-item" onclick="showView('s2', this)">
+      <span class="nav-num">02</span>
+      <span class="nav-label">Your Accounts</span>
+    </div>
+    <div class="nav-item" onclick="showView('s3', this)">
+      <span class="nav-num">03</span>
+      <span class="nav-label">First 30 Days</span>
+    </div>
+    <div class="nav-item" onclick="showView('s4', this)">
+      <span class="nav-num">04</span>
+      <span class="nav-label">Dealer Maturity Model</span>
+    </div>
+    <div class="nav-item" onclick="showView('s5', this)">
+      <span class="nav-num">05</span>
+      <span class="nav-label">Developing Product Expertise</span>
+    </div>
+
+    <div class="nav-group-label">Execution</div>
+    <div class="nav-item" onclick="showView('s6', this)">
+      <span class="nav-num">06</span>
+      <span class="nav-label">Running a Diagnostic</span>
+    </div>
+    <div class="nav-item" onclick="showView('s7', this)">
+      <span class="nav-num">07</span>
+      <span class="nav-label">Translating to the CVP</span>
+    </div>
+
+    <div class="nav-group-label">Collaboration</div>
+    <div class="nav-item" onclick="showView('s8', this)">
+      <span class="nav-num">08</span>
+      <span class="nav-label">Working with Your CVM</span>
+    </div>
+
+    <div class="nav-group-label">Performance</div>
+    <div class="nav-item" onclick="showView('s9', this)">
+      <span class="nav-num">09</span>
+      <span class="nav-label">Your Metrics</span>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-footer-text">
+      Tekion Corp. &bull; Customer Value Services<br>
+      <span>Developed by BP Learning Solutions</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<div class="main">
+
+  <div class="topbar">
+    <div class="topbar-breadcrumb">
+      Customer Value Services &nbsp;/&nbsp; <span id="breadcrumb-active">Home</span>
+    </div>
+    <div class="topbar-badge">CVA Playbook &nbsp;·&nbsp; June 2026</div>
+  </div>
+
+  <!-- ── HOME ── -->
+
+  <div class="view active page-content" id="view-home">
+
+    <div class="home-hero">
+      <div class="home-hero-eyebrow">Customer Value Architect — Playbook</div>
+      <div class="home-hero-title">The diagnostic engine.</div>
+      <div class="home-hero-body">You are not the relationship manager. You are the expert behind the plan — the one who can look at a dealer's platform usage and tell the CVM exactly what is happening, what is missing, and what needs to change. This playbook is how you do that work at a consistently high level.</div>
+    </div>
+
+    <div class="sub-title" style="margin-bottom:12px;">What This Role Is Built Around</div>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <div class="goal-num">Pillar 01</div>
+        <div class="goal-title">Diagnostic Precision</div>
+        <div class="goal-body">Read the platform accurately. Know where a dealer actually is on the DMM — not where they think they are or where the CVM hopes they are. Your assessment has to be trustworthy.</div>
+        <span class="goal-phase-tag tag-crawl">Crawl Phase</span>
+      </div>
+      <div class="goal-card">
+        <div class="goal-num">Pillar 02</div>
+        <div class="goal-title">Product Depth</div>
+        <div class="goal-body">You need to know what good looks like across Fixed Ops, Accounting, Retail/CRM, and Analytics — not just at the feature level, but at the workflow and outcome level. That depth is what makes your recommendations land.</div>
+        <span class="goal-phase-tag tag-crawl">Crawl Phase</span>
+      </div>
+      <div class="goal-card">
+        <div class="goal-num">Pillar 03</div>
+        <div class="goal-title">CVM Partnership</div>
+        <div class="goal-body">Your work feeds the CVP. The CVM owns the relationship and the plan — you own the platform insight that makes the plan credible. A CVA who does not communicate clearly with their CVM is only half as effective.</div>
+        <span class="goal-phase-tag tag-walk">Walk Phase</span>
+      </div>
+      <div class="goal-card">
+        <div class="goal-num">Pillar 04</div>
+        <div class="goal-title">Maturity Movement</div>
+        <div class="goal-body">The goal is dealers moving through the DMM. Your diagnostic work, your recommendations, and your activation plans are the mechanism. Account health is not maintained — it is actively driven.</div>
+        <span class="goal-phase-tag tag-walk">Walk Phase</span>
+      </div>
+    </div>
+
+    <div class="sequence-banner">
+      <div class="sequence-banner-label">The CVA sequence</div>
+      <div class="sequence-banner-title">Diagnose first. Recommend second. Activate third.</div>
+      <div class="sequence-banner-body">You cannot prescribe before you diagnose, and you cannot activate before you have a clear recommendation grounded in platform data. The sequence is not optional — it is what separates credible CVA work from guesswork.</div>
+      <div class="sequence-steps">
+        <div class="sequence-step">
+          <div class="seq-num">Step 01 — Always first</div>
+          <div class="seq-title">Diagnose</div>
+          <div class="seq-desc">Read the data. Determine actual DMM tier. Identify adoption gaps.</div>
+        </div>
+        <div class="sequence-step">
+          <div class="seq-num">Step 02 — Based on diagnosis</div>
+          <div class="seq-title">Recommend</div>
+          <div class="seq-desc">Prescribe the next best action. Ground it in platform data, not opinion.</div>
+        </div>
+        <div class="sequence-step">
+          <div class="seq-num">Step 03 — With CVM aligned</div>
+          <div class="seq-title">Activate</div>
+          <div class="seq-desc">Build the plan. Engage the dealer. Move the account.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-title" style="margin-bottom:12px; margin-top:24px;">Your Crawl / Walk / Run Progression</div>
+    <div class="cwr-block">
+      <div class="cwr-phase crawl">
+        <div class="cwr-tag">Crawl</div>
+        <div class="cwr-title">Get Grounded</div>
+        <div class="cwr-focus">Focus: Diagnosis + Product Depth</div>
+        <ul class="cwr-items">
+          <li>Know your assigned accounts and their current DMM tier</li>
+          <li>Baseline product expertise across all four modules</li>
+          <li>First CVP input completed for each account</li>
+          <li>Understand what the CVM needs from you — and how to deliver it</li>
+          <li>DMM assessments documented in TOC</li>
+        </ul>
+        <div class="cwr-horizon">Sections 01 · 02 · 03 · 04 · 05</div>
+      </div>
+      <div class="cwr-phase walk">
+        <div class="cwr-tag">Walk</div>
+        <div class="cwr-title">Build the Engine</div>
+        <div class="cwr-focus">Focus: Diagnostics + CVP Input</div>
+        <ul class="cwr-items">
+          <li>Diagnostic cadence established for assigned accounts</li>
+          <li>Pre-call briefs running before every CVM-led CVR</li>
+          <li>Adoption gap analysis documented per account</li>
+          <li>Activation plans built for yellow and red accounts</li>
+          <li>CVM partnership rhythm operational</li>
+        </ul>
+        <div class="cwr-horizon">Sections 06 · 07 · 08</div>
+      </div>
+      <div class="cwr-phase run">
+        <div class="cwr-tag">Run</div>
+        <div class="cwr-title">Drive Maturity</div>
+        <div class="cwr-focus">Focus: Tier Movement + Value Evidence</div>
+        <ul class="cwr-items">
+          <li>Accounts moving through DMM tiers with your fingerprints on it</li>
+          <li>CVP diagnostic sections are always current</li>
+          <li>Dealers know and trust you as the platform expert</li>
+          <li>Escalation recommendations backed by clear platform analysis</li>
+          <li>Your work is making renewal conversations easier for the CVM</li>
+        </ul>
+        <div class="cwr-horizon">Full playbook integrated</div>
+      </div>
+    </div>
+
+    <div class="manager-callout">
+      <div class="manager-callout-icon">📋</div>
+      <div class="manager-callout-inner">
+        <div class="manager-callout-label">For Managers</div>
+        <div class="manager-callout-title">Your coaching questions are built into this playbook.</div>
+        <div class="manager-callout-text">Every section is designed so you can point to it and ask: is this CVA doing this? Use the crawl/walk/run framework to calibrate where each CVA is and coach to the next step — not the final destination.</div>
+        <div class="manager-callout-qs">
+          <div class="manager-callout-q">Can this CVA tell me the DMM tier and top adoption gap for any account in their set — without looking it up?</div>
+          <div class="manager-callout-q">Is their CVP input current and specific — or are they filing generic observations that the CVM cannot act on?</div>
+          <div class="manager-callout-q">Are CVMs asking for this CVA's input before customer calls — or is the CVA waiting to be pulled in?</div>
+          <div class="manager-callout-q">Is account maturity actually moving — or are they diagnosing the same gaps quarter after quarter?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-title" style="margin-bottom:12px; margin-top:24px;">Jump to a Section</div>
+    <div class="section-cards">
+      <div class="section-card" data-target="s1" style="cursor:pointer;">
+        <div class="card-num">01</div>
+        <div class="card-body">
+          <div class="card-title">Your Role in the New Model</div>
+          <div class="card-desc">The identity shift, what CVA means, and what success looks like at 90 days.</div>
+        </div>
+      </div>
+      <div class="section-card" data-target="s2" style="cursor:pointer;">
+        <div class="card-num">02</div>
+        <div class="card-body">
+          <div class="card-title">Your Accounts</div>
+          <div class="card-desc">What you inherit, how to prioritize, and what a starting diagnostic looks like.</div>
+        </div>
+      </div>
+      <div class="section-card" data-target="s3" style="cursor:pointer;">
+        <div class="card-num">03</div>
+        <div class="card-body">
+          <div class="card-title">First 30 Days</div>
+          <div class="card-desc">Week-by-week priorities. Diagnosis before relationship. Platform before people.</div>
+        </div>
+      </div>
+      <div class="section-card" data-target="s4" style="cursor:pointer;">
+        <div class="card-num">04</div>
+        <div class="card-body">
+          <div class="card-title">Dealer Maturity Model</div>
+          <div class="card-desc">The four tiers, what each one means, and how you use it to drive the conversation.</div>
+        </div>
+      </div>
+      <div class="section-card" data-target="s5" style="cursor:pointer;">
+        <div class="card-num">05</div>
+        <div class="card-body">
+          <div class="card-title">Developing Product Expertise</div>
+          <div class="card-desc">The four-question framework with a Fixed Ops worked example.</div>
+        </div>
+      </div>
+      <div class="section-card" data-target="s6" style="cursor:pointer;">
+        <div class="card-num">06</div>
+        <div class="card-body">
+          <div class="card-title">Running a Diagnostic</div>
+          <div class="card-desc">How to assess, what to document, and what to do with what you find.</div>
+        </div>
+      </div>
+      <div class="section-card" data-target="s7" style="cursor:pointer;">
+        <div class="card-num">07</div>
+        <div class="card-body">
+          <div class="card-title">Translating to the CVP</div>
+          <div class="card-desc">What CVA ownership of the CVP actually means — and what it does not.</div>
+        </div>
+      </div>
+      <div class="section-card" data-target="s8" style="cursor:pointer;">
+        <div class="card-num">08</div>
+        <div class="card-body">
+          <div class="card-title">Working with Your CVM</div>
+          <div class="card-desc">The partnership model, pre-call briefs, and how to hand off cleanly.</div>
+        </div>
+      </div>
+      <div class="section-card" data-target="s9" style="cursor:pointer;">
+        <div class="card-num">09</div>
+        <div class="card-body">
+          <div class="card-title">Your Metrics</div>
+          <div class="card-desc">What you are measured on, what the leading indicators are, and how to self-assess.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── SECTION 01: YOUR ROLE ── -->
+  <div class="view page-content" id="view-s1">
+    <div class="section-hero">
+      <div class="section-eyebrow">Section 01 — Your Role · Crawl Phase</div>
+      <div class="section-title">Your Role in<br>the New Model</div>
+      <div class="section-lead">The CVA role is new — not just in name, but in purpose. Understanding what this role actually is, and what it is not, is the foundation everything else is built on.</div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-title">The Core Identity</div>
+      <div class="sub-body">The CVA is the diagnostic engine behind the Customer Value Plan. You are not a support resource. You are not a backup for the CVM. You are the expert who can look at any account, read the platform data, and tell the team exactly where the dealer is, what is blocking progress, and what needs to happen next.</div>
+      <div class="sub-body">The CVM owns the relationship and the CVP. You own the diagnostic quality that makes the CVP worth having. That is not a supporting role — it is a different kind of leadership. Own it.</div>
+
+      <div class="posture-block">
+        <div class="posture-label">The CVA Identity</div>
+        <div class="posture-quote">"You know the platform better than the dealer. You know the gaps before the CVM walks in. That is your authority — and you need to use it."</div>
+        <div class="posture-attribution">Customer Value Services leadership, June 2026</div>
+        <div class="posture-items">
+          <div class="posture-item">
+            <div class="posture-dot"></div>
+            <div class="posture-text">Diagnostic authority means showing up with a point of view about what is wrong — not waiting for the dealer to describe the symptom.</div>
+          </div>
+          <div class="posture-item">
+            <div class="posture-dot"></div>
+            <div class="posture-text">The CVM is the face of the relationship. You are the intelligence layer behind it. Both roles require confidence in their own domain.</div>
+          </div>
+          <div class="posture-item">
+            <div class="posture-dot"></div>
+            <div class="posture-text">Vague assessments are not neutral — they waste the CVM's time and slow the account down. Precise, specific, actionable input is the standard.</div>
+          </div>
+          <div class="posture-item">
+            <div class="posture-dot"></div>
+            <div class="posture-text">A dealer's platform performance is on your watch. If adoption is flat and you have not diagnosed why, that is not a CVM problem — it is a CVA problem.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">What Changed</div>
+      <div class="sub-body">The Customer Success Expert role measured success by features activated and tickets resolved. A CVA measures success by accounts moving through the Dealer Maturity Model — because that movement is what creates the conditions for renewal and value.</div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th class="from">From — Customer Success Expert</th>
+            <th class="to">To — Customer Value Architect</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="from-col">Feature activation — is the module turned on?</td>
+            <td class="to-col">Workflow adoption — is the dealer using it to run their business?</td>
+          </tr>
+          <tr>
+            <td class="from-col">Reactive training delivery on request</td>
+            <td class="to-col">Proactive diagnostic — identifies the gap before the dealer knows it is one</td>
+          </tr>
+          <tr>
+            <td class="from-col">Individual contributor — worked accounts alone</td>
+            <td class="to-col">CVM-integrated — platform intelligence flows into every CVP</td>
+          </tr>
+          <tr>
+            <td class="from-col">Success = no open adoption tickets</td>
+            <td class="to-col">Success = accounts moving up the DMM</td>
+          </tr>
+          <tr>
+            <td class="from-col">Escalation was often the trigger to engage</td>
+            <td class="to-col">Diagnostic cadence means you know before there is an escalation</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">The Instinct Shift</div>
+      <div class="sub-body">The hardest part is not learning the new tools. It is changing what you reach for when you open an account. The shift happens through repetition.</div>
+
+      <div class="shift-block">
+        <div class="shift-row">
+          <div class="shift-old">Is this module activated?</div>
+          <div class="shift-arrow">→</div>
+          <div class="shift-new">Is this module being used the way it was built to be used — and what is the evidence?</div>
+        </div>
+        <div class="shift-row">
+          <div class="shift-old">The CVM will tell me when they need something.</div>
+          <div class="shift-arrow">→</div>
+          <div class="shift-new">The CVM has a call next week. I need to be in their inbox before they ask.</div>
+        </div>
+        <div class="shift-row">
+          <div class="shift-old">I do not want to contradict the dealer's self-assessment.</div>
+          <div class="shift-arrow">→</div>
+          <div class="shift-new">The platform data is the assessment. My job is to read it accurately and say what it says.</div>
+        </div>
+        <div class="shift-row">
+          <div class="shift-old">Adoption has been flat — I should flag it to the CVM.</div>
+          <div class="shift-arrow">→</div>
+          <div class="shift-new">Adoption has been flat for 60 days. Here is why I think that is, and here is the activation plan I am recommending.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">What Success Looks Like at 90 Days</div>
+      <div class="sub-body">The 90-day milestone for the CVA organization is every assigned account with a current DMM assessment and an active CVP input section. Your individual contribution:</div>
+
+      <div class="milestone-grid">
+        <div class="milestone-card">
+          <div class="milestone-num">Milestone 01</div>
+          <div class="milestone-text">Every account in your set has a completed DMM assessment documented in TOC</div>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-num">Milestone 02</div>
+          <div class="milestone-text">CVP input sections are current — not from onboarding, not from memory</div>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-num">Milestone 03</div>
+          <div class="milestone-text">Your CVM is getting a pre-call brief from you before every meaningful customer interaction</div>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-num">Milestone 04</div>
+          <div class="milestone-text">You can describe the top adoption gap and recommended next action for any account without opening a file</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub">
+      <div class="sub-title">Where to Go Next</div>
+      <ul class="checklist">
+        <li><div class="check-dot"></div>Ready to look at your accounts? Go to Section 02 — Your Accounts</li>
+        <li><div class="check-dot"></div>Want to understand the DMM before you start? Go to Section 04 — Dealer Maturity Model</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── SECTION 02: YOUR ACCOUNTS ── -->
+  <div class="view page-content" id="view-s2">
+    <div class="section-hero">
+      <div class="section-eyebrow">Section 02 — Your Work · Crawl Phase</div>
+      <div class="section-title">Your Accounts</div>
+      <div class="section-lead">You are assigned to accounts alongside a CVM. What you inherit is rarely clean. Here is how to take stock of what you have and decide where to start.</div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-title">What You Are Inheriting</div>
+      <div class="sub-body">The majority of accounts in the Tekion portfolio need work to reach Tier 1 of the DMM — meaning full core workflow adoption across Accounting, Parts, Service, and Retail. That is the baseline expectation at PS handoff. Most accounts are not there. Your job starts at the reality of where they actually are.</div>
+
+      <div class="callout callout-warn">
+        <div class="callout-icon">⚠</div>
+        <div class="callout-inner">
+          <div class="callout-label">Assumption to drop</div>
+          <div class="callout-text">Do not assume an account is healthy because the CVM has not flagged a problem. The absence of an escalation is not the same as healthy adoption. Your first job is to look at the data independently.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">How to Prioritize Your Account Set</div>
+      <div class="sub-body">Not all accounts need the same level of immediate CVA attention. Here is a starting framework for where to focus first.</div>
+
+      <table class="compare-table">
+        <thead>
+          <tr><th style="width:30%">Priority</th><th>Profile</th><th>Your First Move</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="plain-left" style="text-decoration:none;">High — Start here</td>
+            <td>Yellow or red CVM health status, renewal in next 180 days, known adoption gap</td>
+            <td class="to-col">DMM diagnostic within week one. Pre-call brief to CVM before any customer interaction.</td>
+          </tr>
+          <tr>
+            <td class="plain-left">Medium — Build cadence</td>
+            <td>Green health status but no recent diagnostic, or accounts at Tier 1 with no movement toward Tier 2</td>
+            <td class="to-col">Baseline DMM assessment and CVP input update within first 30 days.</td>
+          </tr>
+          <tr>
+            <td class="plain-left">Maintain — Do not neglect</td>
+            <td>Tier 2+ accounts, strong adoption, no active issues</td>
+            <td class="to-col">Quarterly diagnostic. Keep CVP input current. Watch for regression signals.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">What a Starting Diagnostic Looks Like</div>
+      <div class="sub-body">Before you engage any account operationally, you need a baseline read. The starting diagnostic answers four questions:</div>
+
+      <div class="fq-block">
+        <div class="fq-item">
+          <div class="fq-num">Q1</div>
+          <div class="fq-content">
+            <div class="fq-question">What is the current DMM tier — and is the existing assessment accurate?</div>
+            <div class="fq-context">Check the CVP in TOC. If no assessment exists or it is older than 90 days, treat it as unrated. Your first task is to establish a current, evidence-based tier.</div>
+          </div>
+        </div>
+        <div class="fq-item">
+          <div class="fq-num">Q2</div>
+          <div class="fq-content">
+            <div class="fq-question">Where are the adoption gaps relative to the expected tier?</div>
+            <div class="fq-context">Pull usage data across all four modules. Identify which workflows are live, which are underused, and which are not functioning as designed. Document specifics — not "Accounting is low" but "Accounting close process is manual in 3 of 5 rooftops."</div>
+          </div>
+        </div>
+        <div class="fq-item">
+          <div class="fq-num">Q3</div>
+          <div class="fq-content">
+            <div class="fq-question">What is the most likely cause — configuration, training, or behavior?</div>
+            <div class="fq-context">The root cause determines the response. A configuration issue needs a fix. A training issue needs a session. A behavior issue needs a conversation with the CVM about how to frame it in the CVR. Getting this wrong wastes everyone's time.</div>
+          </div>
+        </div>
+        <div class="fq-item">
+          <div class="fq-num">Q4</div>
+          <div class="fq-content">
+            <div class="fq-question">What is the single highest-leverage next action for this account?</div>
+            <div class="fq-context">Resist the temptation to list everything that is wrong. Identify the one action that, if completed, would have the greatest impact on DMM tier progression. That is what goes into the CVP and into your brief to the CVM.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub">
+      <div class="sub-title">Where to Go Next</div>
+      <ul class="checklist">
+        <li><div class="check-dot"></div>Ready to plan your first 30 days? Go to Section 03 — First 30 Days</li>
+        <li><div class="check-dot"></div>Need to run the DMM assessment before you prioritize? Go to Section 04 — Dealer Maturity Model</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── SECTION 03: FIRST 30 DAYS ── -->
+  <div class="view page-content" id="view-s3">
+    <div class="section-hero">
+      <div class="section-eyebrow">Section 03 — Your Work · Crawl Phase</div>
+      <div class="section-title">First 30 Days</div>
+      <div class="section-lead">The first 30 days are about getting the diagnostic foundation in place. Relationships come second. Platform first.</div>
+    </div>
+
+    <div class="callout callout-teal">
+      <div class="callout-icon">📌</div>
+      <div class="callout-inner">
+        <div class="callout-label">The guiding principle</div>
+        <div class="callout-text">You cannot be a useful partner to your CVM until you have an independent read on the accounts you share. Get that read first — then show up as a resource.</div>
+      </div>
+    </div>
+
+    <div class="sub" style="margin-top:24px;">
+      <div class="sub-title">Week-by-Week Priorities</div>
+
+      <div class="timeline">
+        <div class="timeline-item active">
+          <div class="timeline-dot"></div>
+          <div class="timeline-week">Week 01</div>
+          <div class="timeline-title">Orient and Access</div>
+          <div class="timeline-body">Get into the systems, understand your account set, and meet your CVM. Do not touch accounts yet — learn the landscape first.</div>
+          <div class="timeline-actions">
+            <div class="timeline-action"><div class="timeline-action-dot"></div>Access TOC — review every CVP in your account set. Note what is current, what is stale, and what is missing.</div>
+            <div class="timeline-action"><div class="timeline-action-dot"></div>Pull usage data. Get a raw view of platform activity by module across all assigned accounts.</div>
+            <div class="timeline-action"><div class="timeline-action-dot"></div>Meet with your CVM. Understand what they already know about each account — and what they are worried about.</div>
+            <div class="timeline-action"><div class="timeline-action-dot"></div>Identify your highest-priority accounts using the framework in Section 02.</div>
+          </div>
+        </div>
+        <div class="timeline-item active">
+          <div class="timeline-dot"></div>
+          <div class="timeline-week">Weeks 02–03</div>
+          <div class="timeline-title">Run Starting Diagnostics</div>
+          <div class="timeline-body">Work through your high-priority accounts first. Complete the four-question starting diagnostic for each one. Document findings in TOC.</div>
+          <div class="timeline-actions">
+            <div class="timeline-action"><div class="timeline-action-dot"></div>DMM assessment completed and documented for every high-priority account.</div>
+            <div class="timeline-action"><div class="timeline-action-dot"></div>CVP input section updated with current adoption data and top gap identified.</div>
+            <div class="timeline-action"><div class="timeline-action-dot"></div>First pre-call brief delivered to CVM before any scheduled customer interaction.</div>
+            <div class="timeline-action"><div class="timeline-action-dot"></div>At least one activation recommendation written up and shared with CVM for a struggling account.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-week">Week 04</div>
+          <div class="timeline-title">Complete Baseline and Calibrate</div>
+          <div class="timeline-body">Finish baseline diagnostics on remaining accounts. Debrief with CVM on what you found. Align on which accounts need the most attention in Q3.</div>
+          <div class="timeline-actions">
+            <div class="timeline-action"><div class="timeline-action-dot"></div>All assigned accounts have at least a preliminary DMM tier in TOC.</div>
+            <div class="timeline-action"><div class="timeline-action-dot"></div>30-day debrief with CVM: what accounts are you both most concerned about and why?</div>
+            <div class="timeline-action"><div class="timeline-action-dot"></div>First weekly diagnostic rhythm established — this is the cadence you will maintain going forward.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">What You Should Know After 30 Days</div>
+      <div class="sub-body">If the first 30 days went well, you should be able to answer these without looking anything up:</div>
+
+      <div class="milestone-grid">
+        <div class="milestone-card">
+          <div class="milestone-num">Know This</div>
+          <div class="milestone-text">The DMM tier of every account you support — and the rationale behind it</div>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-num">Know This</div>
+          <div class="milestone-text">The top adoption gap per account — and whether the root cause is config, training, or behavior</div>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-num">Know This</div>
+          <div class="milestone-text">Which accounts your CVM is most concerned about — and why</div>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-num">Know This</div>
+          <div class="milestone-text">Which accounts are stalled and need an activation plan in the next 30 days</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub">
+      <div class="sub-title">Where to Go Next</div>
+      <ul class="checklist">
+        <li><div class="check-dot"></div>Ready to run a formal DMM assessment? Go to Section 04 — Dealer Maturity Model</li>
+        <li><div class="check-dot"></div>Starting to build your diagnostic routine? Go to Section 06 — Running a Diagnostic</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── SECTION 04: DMM ── -->
+  <div class="view page-content" id="view-s4">
+    <div class="section-hero">
+      <div class="section-eyebrow">Section 04 — Your Work · All Phases</div>
+      <div class="section-title">Dealer Maturity<br>Model</div>
+      <div class="section-lead">The DMM is not a scoring tool — it is a shared language for describing where a dealer actually is on the platform. As a CVA, you are the expert on this model. You are the one who determines the tier, maintains the assessment, and drives the conversation about what it takes to move up.</div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-title">The Four Tiers</div>
+      <div class="dmm-grid">
+        <div class="dmm-card dmm-t1">
+          <div class="dmm-tier-num">Tier 1</div>
+          <div class="dmm-tier-name">Operating</div>
+          <div class="dmm-threshold">100% core workflow adoption across all four modules: Accounting, Parts, Service, and Retail. The dealer is running their business on Tekion — not around it.</div>
+          <div class="dmm-cva-focus">CVA focus: Get them here. This is the minimum viable state. Any account below Tier 1 at handoff from PS is a priority diagnostic.</div>
+        </div>
+        <div class="dmm-card dmm-t2">
+          <div class="dmm-tier-num">Tier 2</div>
+          <div class="dmm-tier-name">Accelerating</div>
+          <div class="dmm-threshold">Tekion-differentiated features in active use — not just the workflows that any DMS offers, but the capabilities that make Tekion distinct. Dealer is using the platform to improve performance, not just to operate.</div>
+          <div class="dmm-cva-focus">CVA focus: Identify which differentiated features apply to this dealer's goals and build a sequenced activation plan.</div>
+        </div>
+        <div class="dmm-card dmm-t3">
+          <div class="dmm-tier-num">Tier 3</div>
+          <div class="dmm-tier-name">Optimizing</div>
+          <div class="dmm-threshold">Analytics features in active, regular use. The dealer is not just running reports — they are using platform data to make operational decisions. Leading indicators visible and acted on.</div>
+          <div class="dmm-cva-focus">CVA focus: Shift conversation from feature adoption to data-driven decision making. Identify analytics gaps and translate them into business value.</div>
+        </div>
+        <div class="dmm-card dmm-t4">
+          <div class="dmm-tier-num">Tier 4</div>
+          <div class="dmm-tier-name">Leading</div>
+          <div class="dmm-threshold">AI tools active and in regular use. Dealer performance ranks among the top in the Tekion portfolio. Platform is a competitive differentiator for their business, not just an operational tool.</div>
+          <div class="dmm-cva-focus">CVA focus: Identify AI tool fit for this dealer's profile. Surface performance benchmarking data. Help the dealer see themselves as a Tekion success story.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">How to Determine Tier — The CVA Standard</div>
+      <div class="sub-body">Tier determination is evidence-based. The dealer's self-reported opinion of their adoption does not determine the tier. The platform data does. Here is what that looks like in practice:</div>
+
+      <div class="callout callout-teal">
+        <div class="callout-icon">✓</div>
+        <div class="callout-inner">
+          <div class="callout-label">Evidence-based tier assignment</div>
+          <div class="callout-text">A dealer at Tier 1 can show you that every core workflow is running in the system — not in a spreadsheet, not by phone, not as a workaround. Active usage data supports it. If you cannot see it in the platform, it does not count toward the tier.</div>
+        </div>
+      </div>
+
+      <div class="callout callout-warn" style="margin-top:0;">
+        <div class="callout-icon">⚠</div>
+        <div class="callout-inner">
+          <div class="callout-label">Common assessment error</div>
+          <div class="callout-text">Tier inflation — assigning a higher tier than the data supports because the dealer or CVM believes the account is further along. This poisons the CVP, misaligns the renewal narrative, and makes your assessments untrustworthy. Call the tier you see in the data.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">Moving an Account Up a Tier</div>
+      <div class="sub-body">Tier progression is the outcome you are driving. Here is how to think about the path from one tier to the next:</div>
+
+      <div class="three-step">
+        <div class="step-block s1">
+          <div class="step-num">Assess</div>
+          <div class="step-title">Know the gap</div>
+          <div class="step-body">What specific behaviors, workflows, or features need to be active for this account to qualify for the next tier? Be specific — not "better Accounting adoption" but "DMS-to-bank reconciliation running inside the platform without manual export."</div>
+        </div>
+        <div class="step-block s2">
+          <div class="step-num">Plan</div>
+          <div class="step-title">Build the activation plan</div>
+          <div class="step-body">Root cause first — is this a config issue, a training issue, or a behavior issue? The activation plan follows from the root cause. Document it in the CVP and align with the CVM on who does what.</div>
+        </div>
+        <div class="step-block s3">
+          <div class="step-num">Validate</div>
+          <div class="step-title">Confirm tier movement</div>
+          <div class="step-body">Do not update the tier until the evidence supports it. When it does — update TOC, brief the CVM, and use the movement as input for the next CVR. Tier progression is the story the CVM tells at renewal.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub">
+      <div class="sub-title">Where to Go Next</div>
+      <ul class="checklist">
+        <li><div class="check-dot"></div>Ready to build module-level expertise to support your assessments? Go to Section 05 — Developing Product Expertise</li>
+        <li><div class="check-dot"></div>Need to run a formal diagnostic? Go to Section 06 — Running a Diagnostic</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── SECTION 05: PRODUCT EXPERTISE ── -->
+  <div class="view page-content" id="view-s5">
+    <div class="section-hero">
+      <div class="section-eyebrow">Section 05 — Your Work · Crawl Phase</div>
+      <div class="section-title">Developing<br>Product Expertise</div>
+      <div class="section-lead">Product expertise is not memorizing features. It is knowing what good looks like for a dealer at each DMM tier — across every module — and being able to close the gap between where they are and where they need to be.</div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-title">The Four-Question Framework</div>
+      <div class="sub-body">Apply this framework to any module — Fixed Ops, Accounting, Retail/CRM, or Analytics — to build the working knowledge you need to diagnose and advise confidently.</div>
+
+      <div class="fq-block">
+        <div class="fq-item">
+          <div class="fq-num">Q1</div>
+          <div class="fq-content">
+            <div class="fq-question">What does this module do — in the dealer's language, not Tekion's?</div>
+            <div class="fq-context">Translate the feature set into dealership workflow. A service advisor does not care about "RO lifecycle automation" — they care about whether they can write a repair order without three tabs open. Know the dealer-facing workflow, not the product spec.</div>
+          </div>
+        </div>
+        <div class="fq-item">
+          <div class="fq-num">Q2</div>
+          <div class="fq-content">
+            <div class="fq-question">What does healthy adoption look like at each DMM tier?</div>
+            <div class="fq-context">Define the behavioral benchmark for each tier. At Tier 1, what workflows are running inside the platform? At Tier 2, which differentiated features are active? Know the difference between a dealer who has the module and a dealer who is using it well.</div>
+          </div>
+        </div>
+        <div class="fq-item">
+          <div class="fq-num">Q3</div>
+          <div class="fq-content">
+            <div class="fq-question">What are the most common failure patterns — and what causes them?</div>
+            <div class="fq-context">Every module has predictable places where adoption breaks down. Know what they are. Know whether the root cause is configuration, training, or behavior. The pattern recognition is what makes your diagnostic faster and more accurate over time.</div>
+          </div>
+        </div>
+        <div class="fq-item">
+          <div class="fq-num">Q4</div>
+          <div class="fq-content">
+            <div class="fq-question">What is the highest-leverage next action when adoption is stuck?</div>
+            <div class="fq-context">For each common failure pattern, know the intervention. Not a list of options — the specific action most likely to move the account. This is what goes into the CVP and into your brief to the CVM. Build this knowledge by module over time.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">Worked Example — Fixed Operations</div>
+      <div class="sub-body">The following example applies the four-question framework to Fixed Ops. Use this as a model for how to develop the same depth across each module.</div>
+
+      <div class="callout callout-warn">
+        <div class="callout-icon">📝</div>
+        <div class="callout-inner">
+          <div class="callout-label">Validation note</div>
+          <div class="callout-text">This example was built as a reference scaffold. It should be reviewed with Nik Roberts (Senior Director, CVA Ent/MM) before use in formal training or CVP work. Treat the structure as final — treat the specific content as a working draft.</div>
+        </div>
+      </div>
+
+      <div class="example-block" style="margin-top:16px;">
+        <div class="example-header">
+          <div class="example-tag">Q1 — Module in Dealer Language</div>
+          <div class="example-title">Fixed Ops</div>
+        </div>
+        <div class="example-body">
+          <div class="example-row">
+            <div class="example-label">What it does</div>
+            <div class="example-value">Fixed Ops manages everything that happens in the service drive — from the moment a customer calls to schedule service through repair order write-up, technician assignment, parts management, and final invoice. When it is working, it runs the service department end-to-end inside one system.</div>
+          </div>
+          <div class="example-row">
+            <div class="example-label">Dealer language</div>
+            <div class="example-value">Service managers talk about RO count, labor efficiency, comeback rate, and CSI scores. Service advisors talk about scheduling, upsell, and whether the tech got the parts before the job started. Speak their language — not the product spec.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-block" style="margin-top:12px;">
+        <div class="example-header">
+          <div class="example-tag">Q2 — Healthy Adoption by DMM Tier</div>
+          <div class="example-title">Fixed Ops</div>
+        </div>
+        <div class="example-body">
+          <div class="example-row">
+            <div class="example-label">Tier 1 — Operating</div>
+            <div class="example-value">Every RO opened, tracked, and closed inside the platform. Scheduling, advisor write-up, technician assignment, parts pull, and invoice — all in Tekion. No parallel spreadsheets or paper processes running alongside. Technician clock-in through the platform.</div>
+          </div>
+          <div class="example-row">
+            <div class="example-label">Tier 2 — Accelerating</div>
+            <div class="example-value">MPI (multi-point inspection) digital process active and advisor upsell tracked inside the platform. Customer communication (appointment confirmations, service updates) running through Tekion. Deferred work capture in use.</div>
+          </div>
+          <div class="example-row">
+            <div class="example-label">Tier 3 — Optimizing</div>
+            <div class="example-value">Service analytics dashboard in regular use by service manager. RO efficiency, advisor performance, and parts fill rate reviewed weekly using platform data. Manager making operational decisions based on what the data shows — not gut feel.</div>
+          </div>
+          <div class="example-row">
+            <div class="example-label">Tier 4 — Leading</div>
+            <div class="example-value">AI-driven scheduling optimization active. Predictive service recommendations in use. Dealer is among top performers in the Tekion portfolio on labor efficiency and CSI metrics.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-block" style="margin-top:12px;">
+        <div class="example-header">
+          <div class="example-tag">Q3 — Common Failure Patterns</div>
+          <div class="example-title">Fixed Ops</div>
+        </div>
+        <div class="example-body">
+          <div class="example-row">
+            <div class="example-label">Pattern 1</div>
+            <div class="example-value">ROs opened in Tekion but closed manually — often a training issue with the cashiering workflow. Advisors learned the write-up but not the close. Root cause: training gap, not resistance.</div>
+          </div>
+          <div class="example-row">
+            <div class="example-label">Pattern 2</div>
+            <div class="example-value">Parts management running outside the platform — spreadsheet-based ordering or phone calls to the parts desk not logged. Often a configuration issue — parts module not connected to service workflow. Root cause: config, not behavior.</div>
+          </div>
+          <div class="example-row">
+            <div class="example-label">Pattern 3</div>
+            <div class="example-value">MPI digital process exists but advisors are not presenting it to customers — completion rate below 30%. Often a behavior issue tied to service manager not reinforcing the process. Root cause: behavior — this one needs a CVM conversation, not a CVA training session.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-block" style="margin-top:12px;">
+        <div class="example-header">
+          <div class="example-tag">Q4 — Highest-Leverage Next Actions</div>
+          <div class="example-title">Fixed Ops</div>
+        </div>
+        <div class="example-body">
+          <div class="example-row">
+            <div class="example-label">For Pattern 1</div>
+            <div class="example-value">30-minute cashiering workflow walkthrough with service advisors. Target: 100% RO close in-platform within 2 weeks. Measure completion rate post-session and report back in CVP.</div>
+          </div>
+          <div class="example-row">
+            <div class="example-label">For Pattern 2</div>
+            <div class="example-value">Configuration review with implementation contact — confirm parts-to-service connection is live. If not, submit config ticket. Do not schedule training until the config is correct.</div>
+          </div>
+          <div class="example-row">
+            <div class="example-label">For Pattern 3</div>
+            <div class="example-value">Escalate to CVM with specific data: MPI completion rate at X%, industry benchmark is Y%. Frame as a revenue conversation, not a platform conversation. The service manager needs a business case, not a product demo.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">Building This Depth for Each Module</div>
+      <div class="sub-body">The Fixed Ops example above is one of four. Apply the same four-question framework to Accounting, Retail/CRM, and Analytics. The goal is not to have it memorized overnight — it is to have a reference you can go to before every diagnostic and update as you learn more about what you see in the field.</div>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-num">01</div>
+          <div class="stat-label">Fixed Ops</div>
+          <div class="stat-body">Service workflow, RO lifecycle, MPI, parts management, technician management</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">02</div>
+          <div class="stat-label">Accounting</div>
+          <div class="stat-body">DMS accounting, bank reconciliation, deal posting, month-end close</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">03</div>
+          <div class="stat-label">Retail / CRM</div>
+          <div class="stat-body">Sales workflow, deal desking, F&amp;I, CRM activity, inventory management</div>
+        </div>
+      </div>
+      <div class="stat-row" style="grid-template-columns: 1fr;">
+        <div class="stat-card" style="border-top-color: var(--cva);">
+          <div class="stat-num" style="color:var(--cva);">04</div>
+          <div class="stat-label">Analytics</div>
+          <div class="stat-body">Dashboard adoption, report usage, data-driven decision cadence, performance benchmarking — the layer that connects usage to business outcomes</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub">
+      <div class="sub-title">Where to Go Next</div>
+      <ul class="checklist">
+        <li><div class="check-dot"></div>Ready to put this to work on an account? Go to Section 06 — Running a Diagnostic</li>
+        <li><div class="check-dot"></div>Need to understand how your expertise feeds the CVP? Go to Section 07 — Translating to the CVP</li>
+      </ul>
+    </div>
+  </div>
+
+<!-- ── SECTION 06: RUNNING A DIAGNOSTIC ── -->
+  <div class="view page-content" id="view-s6">
+    <div class="section-hero">
+      <div class="section-eyebrow">Section 06 — Execution · Walk Phase</div>
+      <div class="section-title">Running a<br>Diagnostic</div>
+      <div class="section-lead">A diagnostic is a deliberate read of an account — what the platform data says, what it means for the dealer, and what you are going to recommend. CV Hub is your data source. Here is how to use it well.</div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-title">When to Run a Diagnostic</div>
+      <div class="callout callout-teal">
+        <div class="callout-icon">📅</div>
+        <div class="callout-inner">
+          <div class="callout-label">Standing cadence</div>
+          <div class="callout-text">Every account in your set gets a refreshed diagnostic once per quarter at minimum. High-priority accounts — yellow or red health, renewals within 180 days — get one monthly. Do not wait for a problem to surface before you look.</div>
+        </div>
+      </div>
+      <ul class="checklist" style="margin-top:16px;">
+        <li><div class="check-dot"></div>Before every CVM-led CVR — provide a pre-call brief regardless of whether the CVM asks</li>
+        <li><div class="check-dot"></div>When the CVM flags yellow or red health — diagnostic and recommendation within 48 hours</li>
+        <li><div class="check-dot"></div>When adoption on any module drops from prior period — investigate before the CVM asks</li>
+        <li><div class="check-dot"></div>At renewal approach — 90 days out, full diagnostic to support the renewal narrative</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">Your Data Sources in CV Hub</div>
+      <div class="sub-body">CV Hub is live and contains the data you need to run a diagnostic. Know what each source tells you — and what it does not.</div>
+
+      <table class="kpi-table">
+        <thead>
+          <tr><th style="width:180px;">CV Hub Source</th><th>What It Tells You</th><th style="width:160px;">Diagnostic Lens</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Adoption Report (Pendo)</td>
+            <td>Button-click level usage by module. Each module has threshold criteria — the percentage shown is how many criteria the dealer meets. Scroll down for the module-by-module breakdown.</td>
+            <td style="color:var(--cva);font-weight:600;">Adoption</td>
+          </tr>
+          <tr>
+            <td>Utilization</td>
+            <td>Transaction volume and active user rates relative to size-adjusted benchmarks. Tells you depth of use — not just whether the module is on, but how heavily it is being used day to day.</td>
+            <td style="color:var(--cva);font-weight:600;">Platform Depth</td>
+          </tr>
+          <tr>
+            <td>Training (Skilljar)</td>
+            <td>Course completions and training activity by role. Gaps here often explain adoption gaps — staff who have not completed training for a module are unlikely to use it correctly.</td>
+            <td style="color:var(--cva);font-weight:600;">Adoption</td>
+          </tr>
+          <tr>
+            <td>Support Tickets (Loose)</td>
+            <td>Volume, type, and trend of support requests. The nature of tickets is the signal — basic how-to tickets indicate Tier 1 or early Tier 2. Configuration and optimization tickets indicate maturity progress.</td>
+            <td style="color:var(--cva);font-weight:600;">Engagement Health</td>
+          </tr>
+          <tr>
+            <td>Communication Stream</td>
+            <td>Full history of touchpoints migrated from account management. Sentiment, module tags, and source. Shows what the CVM has documented about this account over time.</td>
+            <td style="color:var(--cva);font-weight:600;">Engagement Health</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-warn" style="margin-top:12px;">
+        <div class="callout-icon">⚠</div>
+        <div class="callout-inner">
+          <div class="callout-label">Known limitation</div>
+          <div class="callout-text">The Adoption Report currently shows all dealers — it is not auto-filtered to the account you are in. Filter manually to your account before reading the data. This is being addressed in an upcoming release.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">The Three-Step Diagnostic</div>
+      <div class="three-step">
+        <div class="step-block s1">
+          <div class="step-num">Step 01</div>
+          <div class="step-title">Read the signals</div>
+          <div class="step-body">Open the account in CV Hub. Pull adoption, utilization, training, and support ticket data. Read the communication stream for CVM context. Do not form a view yet — read everything first.</div>
+        </div>
+        <div class="step-block s2">
+          <div class="step-num">Step 02</div>
+          <div class="step-title">Assess the tier</div>
+          <div class="step-body">Apply the DMM criteria to what the data shows. Be specific about what qualifies and what does not. If a tier is ambiguous, note why — ambiguity is information. Never adjust the tier to match what someone expects.</div>
+        </div>
+        <div class="step-block s3">
+          <div class="step-num">Step 03</div>
+          <div class="step-title">Form the recommendation</div>
+          <div class="step-body">Identify the top gap. Determine root cause — configuration, training, or behavior. Write a recommendation the CVM can act on: specific, with an owner and a timeline. This output goes into the CVP — see Section 07 for how.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">The Pre-Call Brief</div>
+      <div class="sub-body">Before every CVR, the CVM gets a brief from you. Not a data dump — a synthesized read they can use in 60 seconds.</div>
+      <div class="callout callout-cvm">
+        <div class="callout-icon">📬</div>
+        <div class="callout-inner">
+          <div class="callout-label">Brief format — under 150 words</div>
+          <div class="callout-text">Current DMM tier and whether it has changed since the last call. The top adoption signal from CV Hub right now — one specific observation, not a summary. One thing the CVM needs to know before walking in. One recommendation for what to ask or propose. The CVM has other accounts to prep for — make it easy to use.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub">
+      <div class="sub-title">Where to Go Next</div>
+      <ul class="checklist">
+        <li><div class="check-dot"></div>Diagnostic complete — how do you translate it into the CVP? Go to Section 07 — Translating to the CVP</li>
+        <li><div class="check-dot"></div>Ready to hand off to the CVM? Go to Section 08 — Working with Your CVM</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── SECTION 07: TRANSLATING TO THE CVP ── -->
+  <div class="view page-content" id="view-s7">
+    <div class="section-hero">
+      <div class="section-eyebrow">Section 07 — Execution · Walk Phase</div>
+      <div class="section-title">Translating to<br>the CVP</div>
+      <div class="section-lead">Running a diagnostic produces data. The CVP needs language. Your job is the translation — turning what you observe in CV Hub into specific, actionable inputs the CVM can use in customer conversations and planning.</div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-title">The Translation Principle</div>
+      <div class="sub-body">The CVM does not manage the platform — you do. When the CVM opens the CVP to prepare for a dealer conversation, they need to find your diagnostic already translated into something they can use without needing to interpret raw data. Raw observations are not CVP inputs. Translated statements are.</div>
+
+      <div class="shift-block">
+        <div class="shift-row">
+          <div class="shift-old">Fixed Ops adoption is below average.</div>
+          <div class="shift-arrow">→</div>
+          <div class="shift-new">RO close rate is 62% in-platform. Month-end close still manual. Root cause: training gap on cashiering workflow. Recommend 30-min session with advisors — owner: CVA, target: within 2 weeks.</div>
+        </div>
+        <div class="shift-row">
+          <div class="shift-old">Support tickets are high.</div>
+          <div class="shift-arrow">→</div>
+          <div class="shift-new">Ticket volume trending up — majority are basic how-to questions in Accounting. Signals Tier 1 adoption is not solid. MPI completion at 28% — behavior issue, not training. CVM should frame as a revenue conversation in next CVR.</div>
+        </div>
+        <div class="shift-row">
+          <div class="shift-old">Account seems to be at Tier 2.</div>
+          <div class="shift-arrow">→</div>
+          <div class="shift-new">Account does not yet qualify for Tier 2. Parts module not running inside platform — parallel spreadsheet process still active. Root cause: configuration incomplete. CVA action: submit config ticket this week.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">The Four Diagnostic Lenses — and What They Feed</div>
+      <div class="sub-body">The DMM diagnostic layer has four lenses. Each one maps to a specific part of the CVP. When you run a diagnostic, you are reading signals across all four — and translating each into the right CVP section.</div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th class="cva" style="width:140px;">Diagnostic Lens</th>
+            <th class="cva">Observable Signals You Read in CV Hub</th>
+            <th class="cvm">What It Feeds in the CVP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="plain-left" style="font-weight:600;color:var(--cva);">Adoption</td>
+            <td>Pendo threshold scores by module, training completion rates in Skilljar, workarounds visible in support ticket descriptions</td>
+            <td class="to-col">Platform status section — current tier, module-by-module adoption state, gaps that need activation plans</td>
+          </tr>
+          <tr>
+            <td class="plain-left" style="font-weight:600;color:var(--cva);">Platform Depth</td>
+            <td>Transaction volume vs. size-adjusted benchmark, daily active user rates, data quality indicators (duplicates, incomplete records)</td>
+            <td class="to-col">Gap analysis section — depth of use relative to tier expectations, specific workflows underperforming</td>
+          </tr>
+          <tr>
+            <td class="plain-left" style="font-weight:600;color:var(--cva);">Value Realization</td>
+            <td>CVP history in communication stream — are agreed KPIs being tracked? Has the dealer cited platform improvements? Is the CVM connecting adoption gains to business outcomes?</td>
+            <td class="to-col">Business outcomes section — what the platform is producing for this dealer, what the CVM can reference in the CVR</td>
+          </tr>
+          <tr>
+            <td class="plain-left" style="font-weight:600;color:var(--cva);">Engagement Health</td>
+            <td>Loose ticket volume trend and type, communication stream cadence, whether an internal champion or super-user has been identified</td>
+            <td class="to-col">Relationship posture input — signals the CVM needs to set tone for the next conversation (supportive vs. directive vs. escalation)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">What CVA Owns in the CVP — and What CVM Owns</div>
+      <div class="sub-body">The CVM authors and owns the CVP. You own the diagnostic intelligence that makes it credible. The distinction is load-bearing — if either side blurs it, the CVP loses precision.</div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th class="cvm">CVM Owns</th>
+            <th class="cva">CVA Owns</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="plain-left" style="background:var(--cvm-bg);">Dealer contacts and relationship map</td>
+            <td class="cva-col">Platform status by module — current and evidence-based</td>
+          </tr>
+          <tr>
+            <td class="plain-left" style="background:var(--cvm-bg);">Business goals in the dealer's language</td>
+            <td class="cva-col">DMM tier assessment with rationale</td>
+          </tr>
+          <tr>
+            <td class="plain-left" style="background:var(--cvm-bg);">Active goals and next steps</td>
+            <td class="cva-col">Adoption signals, usage patterns, and trend direction</td>
+          </tr>
+          <tr>
+            <td class="plain-left" style="background:var(--cvm-bg);">Risk flags and renewal readiness</td>
+            <td class="cva-col">Module-level gap analysis and recommended actions</td>
+          </tr>
+          <tr>
+            <td class="plain-left" style="background:var(--cvm-bg);">Renewal narrative and evidence summary</td>
+            <td class="cva-col">Platform-side proof points that support the renewal narrative</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">Where the CVP Lives Today — and Where It Is Going</div>
+
+      <div class="callout callout-teal">
+        <div class="callout-icon">🔧</div>
+        <div class="callout-inner">
+          <div class="callout-label">Current state</div>
+          <div class="callout-text">The CVP currently lives in TOC, which is also the platform CV Hub is built within. A structured CVP tab — with dedicated fields for CVM business outcomes and CVA diagnostic inputs — is in active development by Ryan Mulhern's team. Until that tab is live, CVA inputs are documented in the communication stream under the CVP category, or shared directly with the CVM as a pre-call brief.</div>
+        </div>
+      </div>
+
+      <div class="callout callout-cva" style="margin-top:0;">
+        <div class="callout-icon">📐</div>
+        <div class="callout-inner">
+          <div class="callout-label">What the structured tab will be built around</div>
+          <div class="callout-text">The four diagnostic lenses above — Adoption, Platform Depth, Value Realization, Engagement Health — are the framework Ryan's team is designing the CVP tab around. The translation model you are learning now is the same model the tool will systematize. Learning it now means you will be ahead of the tool when it ships.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">Keeping Your Input Current</div>
+      <ul class="checklist">
+        <li><div class="check-dot"></div>DMM tier reviewed and confirmed or updated at least once per quarter — more often for at-risk accounts</li>
+        <li><div class="check-dot"></div>Module status updated within 30 days of any meaningful platform event — new feature activation, configuration change, or adoption dip</li>
+        <li><div class="check-dot"></div>Recommended action field never blank — if there is no active recommendation, note it explicitly with a next review date</li>
+        <li><div class="check-dot"></div>Post-CVR update within 48 hours — what changed, what did the dealer say, does the tier hold</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">When the CVM and CVA See It Differently</div>
+      <div class="sub-body">There will be moments when your DMM assessment does not match what the CVM believes — or what the dealer believes. The data is the data. Your job is to report what CV Hub shows, not soften it.</div>
+
+      <div class="callout callout-teal">
+        <div class="callout-icon">💡</div>
+        <div class="callout-inner">
+          <div class="callout-label">The principle</div>
+          <div class="callout-text">If the tier is lower than the CVM expects, the CVM needs to know that before the customer does. A private disagreement is far better than a public one. Bring the data. Disagree early and internally. Never adjust the tier to avoid a difficult conversation.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub">
+      <div class="sub-title">Where to Go Next</div>
+      <ul class="checklist">
+        <li><div class="check-dot"></div>Ready to strengthen how you work with your CVM? Go to Section 08 — Working with Your CVM</li>
+        <li><div class="check-dot"></div>Need to understand what you are measured on? Go to Section 09 — Your Metrics</li>
+      </ul>
+    </div>
+  </div>
+
+    <!-- ── SECTION 08: WORKING WITH YOUR CVM ── -->
+  <div class="view page-content" id="view-s8">
+    <div class="section-hero">
+      <div class="section-eyebrow">Section 08 — Collaboration · All Phases</div>
+      <div class="section-title">Working with<br>Your CVM</div>
+      <div class="section-lead">The CVM-CVA relationship is the operating unit of Customer Value Services. How well you work together determines how well the account moves. Here is the model — and what good looks like from the CVA side.</div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-title">How the Model Works</div>
+      <div class="sub-body">The CVM owns the customer relationship and the CVP. You own the platform expertise and the diagnostic. The CVM sees the goals and the politics. You see the usage patterns and the gaps. Neither one of you has the full picture alone.</div>
+
+      <div class="posture-block">
+        <div class="posture-label">The Partnership Principle</div>
+        <div class="posture-quote">"The CVM should never walk into a customer call without knowing what the platform says. That is the CVA's job — and it should happen proactively, not on request."</div>
+        <div class="posture-attribution">CVS Operating Model, June 2026</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">The CVA Rhythm — What Proactive Looks Like</div>
+      <div class="sub-body">Waiting to be asked is the wrong posture. Here is what proactive CVA partnership looks like in practice:</div>
+
+      <div class="callout callout-teal" style="margin-bottom:10px;">
+        <div class="callout-icon">📅</div>
+        <div class="callout-inner">
+          <div class="callout-label">Before every CVR</div>
+          <div class="callout-text">Pre-call brief to the CVM — current DMM tier, top adoption signal, one thing to know walking in, one recommendation for the conversation. Delivered before the CVM asks. 150 words or fewer.</div>
+        </div>
+      </div>
+      <div class="callout callout-cvm" style="margin-bottom:10px;">
+        <div class="callout-icon">📉</div>
+        <div class="callout-inner">
+          <div class="callout-label">When you see a signal</div>
+          <div class="callout-text">If adoption drops, usage patterns change, or you spot a gap that creates renewal risk — alert the CVM. Do not wait for the next scheduled diagnostic. The CVM is managing the relationship; they need the intelligence in real time.</div>
+        </div>
+      </div>
+      <div class="callout callout-cva">
+        <div class="callout-icon">📬</div>
+        <div class="callout-inner">
+          <div class="callout-label">After every CVR</div>
+          <div class="callout-text">Update your CVP input within 48 hours. What did the dealer say? Did anything change your assessment? Does the tier hold? The post-call update is what keeps the CVP accurate — and the CVM informed between calls.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">How to Make Your Input Useful</div>
+      <div class="sub-body">The CVM needs input they can act on — not platform summaries they have to decode. Here is what that looks like in practice:</div>
+
+      <div class="shift-block">
+        <div class="shift-row">
+          <div class="shift-old">Fixed Ops adoption is below average for this segment.</div>
+          <div class="shift-arrow">→</div>
+          <div class="shift-new">Fixed Ops RO close rate is 62% in-platform. Month-end close is still manual. Root cause appears to be training — advisors know write-up but not close.</div>
+        </div>
+        <div class="shift-row">
+          <div class="shift-old">The dealer seems to be at Tier 1 based on what I know.</div>
+          <div class="shift-arrow">→</div>
+          <div class="shift-new">Based on current usage data, this account does not yet qualify for Tier 1 — Parts module is not running inside the platform. I have flagged this in TOC.</div>
+        </div>
+        <div class="shift-row">
+          <div class="shift-old">I think there might be some training needs here.</div>
+          <div class="shift-arrow">→</div>
+          <div class="shift-new">MPI completion rate is 28%. Industry benchmark is 65–75%. Service manager needs a business case before this will change — this is a behavior issue, not a training issue. Recommend you frame it in the CVR.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">When There Is Disagreement</div>
+      <div class="sub-body">Sometimes the CVM has a different read on the account — or the dealer is pushing back on your assessment. Handle it professionally and early.</div>
+      <ul class="checklist">
+        <li><div class="check-dot"></div>Bring the data. You are not asserting an opinion — you are reporting what the platform shows. Let the data carry the argument.</li>
+        <li><div class="check-dot"></div>Disagreements belong in a private conversation with the CVM — not in a customer-facing setting. Align before you walk in.</li>
+        <li><div class="check-dot"></div>If the CVM and CVA disagree on a tier and cannot resolve it — escalate to your manager. A disputed assessment is better than an incorrect one.</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub">
+      <div class="sub-title">Where to Go Next</div>
+      <ul class="checklist">
+        <li><div class="check-dot"></div>Need to understand what you are being measured on? Go to Section 09 — Your Metrics</li>
+        <li><div class="check-dot"></div>CVM flagging an at-risk account — what is your diagnostic? Go to Section 06 — Running a Diagnostic</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── SECTION 09: YOUR METRICS ── -->
+  <div class="view page-content" id="view-s9">
+    <div class="section-hero">
+      <div class="section-eyebrow">Section 09 — Performance · All Phases</div>
+      <div class="section-title">Your Metrics</div>
+      <div class="section-lead">CVA performance is measured differently than CVM performance. Your metrics reflect what you actually control — the quality of your diagnostics, the currency of your CVP input, and ultimately, whether accounts are moving through the DMM on your watch.</div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-title">What You Are Measured On</div>
+
+      <table class="kpi-table">
+        <thead>
+          <tr><th>Metric</th><th>What It Measures</th><th>Why It Matters</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>DMM Tier Progression</td>
+            <td>Accounts moving up at least one tier per half</td>
+            <td>The primary outcome of CVA work. If tiers are not moving, something in the diagnostic-to-activation cycle is not working.</td>
+          </tr>
+          <tr>
+            <td>CVP Input Currency</td>
+            <td>% of assigned accounts with CVA section updated within 90 days</td>
+            <td>Stale input is unusable input. Currency is the signal that you are actually in your accounts.</td>
+          </tr>
+          <tr>
+            <td>Pre-Call Brief Delivery</td>
+            <td>% of CVRs where CVM received a brief from CVA beforehand</td>
+            <td>This is the primary hand-off metric. A CVM who walks in without a brief is flying blind — and that is on the CVA.</td>
+          </tr>
+          <tr>
+            <td>Diagnostic Cadence Adherence</td>
+            <td>% of accounts reviewed on schedule (quarterly minimum, monthly for at-risk)</td>
+            <td>Cadence is the foundation. Accounts that fall out of diagnostic rhythm are the ones that surprise you at renewal.</td>
+          </tr>
+          <tr>
+            <td>Root Cause Accuracy</td>
+            <td>Assessed qualitatively — did the recommended intervention work?</td>
+            <td>Pattern recognition improves over time. Tracking whether your root cause calls were correct is how you build expertise faster.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">Leading vs. Lagging Indicators</div>
+      <div class="sub-body">DMM tier progression is a lagging indicator — it tells you what happened. The leading indicators tell you whether you are doing the work that makes tier movement possible.</div>
+
+      <div class="callout callout-teal">
+        <div class="callout-icon">📊</div>
+        <div class="callout-inner">
+          <div class="callout-label">The leading indicator principle</div>
+          <div class="callout-text">CVP currency, pre-call brief delivery, and diagnostic cadence are leading indicators. If these are all green, tier progression tends to follow. Build your self-assessment habit around the leading indicators — the lagging ones will take care of themselves.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <div class="sub-title">Weekly Self-Assessment</div>
+      <div class="sub-body">Run through these before every team check-in or account review.</div>
+
+      <div class="milestone-grid">
+        <div class="milestone-card">
+          <div class="milestone-num">Question 01</div>
+          <div class="milestone-text">Is every CVP input section current? If not — which accounts are stale and why?</div>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-num">Question 02</div>
+          <div class="milestone-text">Did every CVM with a CVR this week get a pre-call brief from me before the call?</div>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-num">Question 03</div>
+          <div class="milestone-text">Which accounts have not moved on the DMM in 90+ days? Do I know why — and do I have a plan?</div>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-num">Question 04</div>
+          <div class="milestone-text">Are there any at-risk accounts I am not reviewing monthly? What is getting in the way?</div>
+        </div>
+        <div class="milestone-card" style="grid-column: span 2;">
+          <div class="milestone-num">Question 05</div>
+          <div class="milestone-text">What did I recommend last quarter on my top adoption gaps — and did it work? What does that tell me about my root cause reads?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub" style="border-top: 2px solid #e2e8f0; padding-top: 24px;">
+      <div style="text-align:center; font-size:12px; color:#94a3b8; line-height:1.8;">
+        Customer Value Services &nbsp;|&nbsp; Tekion Corp.<br>
+        Developed by BP Learning Solutions &nbsp;|&nbsp; bp-learningsolutions.com
+      </div>
+    </div>
+  </div>
+
+  <!-- Locked -->
+  <div class="view page-content" id="view-locked">
+    <div class="locked-view">
+      <div class="locked-icon">○</div>
+      <div class="locked-title" id="locked-title">Coming Soon</div>
+      <div class="locked-sub" id="locked-sub">This section is being built.</div>
+      <div class="locked-badge">In development</div>
+    </div>
+  </div>
+
+
+
+</div><!-- /main -->
+
+<script>
+const SECTIONS = {
+  home: { label: 'Home',                       view: 'home' },
+  s1:   { label: 'Your Role in the New Model', view: 's1'  },
+  s2:   { label: 'Your Accounts',              view: 's2'  },
+  s3:   { label: 'First 30 Days',              view: 's3'  },
+  s4:   { label: 'Dealer Maturity Model',      view: 's4'  },
+  s5:   { label: 'Developing Product Expertise', view: 's5' },
+  s6:   { label: 'Running a Diagnostic',       view: 's6'  },
+  s7:   { label: 'Translating to the CVP',     view: 's7'  },
+  s8:   { label: 'Working with Your CVM',      view: 's8'  },
+  s9:   { label: 'Your Metrics',               view: 's9'  },
+};
+
+let activeNav = null;
+
+function showView(id, navEl) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  if (SECTIONS[id]) {
+    document.getElementById('view-' + SECTIONS[id].view).classList.add('active');
+    document.getElementById('breadcrumb-active').textContent = SECTIONS[id].label;
+  }
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (navEl && !navEl.classList.contains('locked')) {
+    navEl.classList.add('active');
+  }
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll('.section-card[data-target]').forEach(card => {
+  card.addEventListener('click', function() {
+    const target = this.dataset.target;
+    const navEl = document.querySelector(`.nav-item[onclick*="'${target}'"]`);
+    showView(target, navEl);
+  });
+});
+</script>
+</body>
+</html>
